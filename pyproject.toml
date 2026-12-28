@@ -44,7 +44,7 @@ Source = "https://github.com/tadilbekov/dockenv-check"
 packages = ["src/dockenv"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/dockenv", "tests", "README.md", "LICENSE", "CONTRIBUTING.md"]
+include = ["src/dockenv", "tests", "README.md", "LICENSE", "CONTRIBUTING.md", ".pre-commit-hooks.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
