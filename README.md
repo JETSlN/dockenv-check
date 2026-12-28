@@ -237,20 +237,17 @@ jobs:
 
 ## pre-commit
 
-There is no published hook yet. Until there is, a local hook works:
+Add the hook to `.pre-commit-config.yaml`. Replace `<revision>` with a release tag or full commit SHA that contains [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml). The `v0.1.0` tag predates the hook.
 
 ```yaml
-# .pre-commit-config.yaml
 repos:
-  - repo: local
+  - repo: https://github.com/tadilbekov/dockenv-check
+    rev: <revision>
     hooks:
       - id: dockenv
-        name: dockenv check
-        entry: dockenv check
-        language: system
-        pass_filenames: false
-        files: (^|/)(\.env\.example|compose(\.override)?\.ya?ml|docker-compose(\.override)?\.ya?ml)$
 ```
+
+Run `pre-commit install` to enable the hook. When you stage a change to `.env.example` or a Compose file, pre-commit runs `dockenv check` from the repository root. It installs `dockenv` in its own Python environment.
 
 ## Design decisions
 
