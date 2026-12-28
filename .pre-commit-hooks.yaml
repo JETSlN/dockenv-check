@@ -1,0 +1,6 @@
+- id: dockenv
+  name: dockenv check
+  entry: dockenv check
+  language: python
+  pass_filenames: false
+  files: '(^|/)(\.env\.example|(docker-)?compose(\.override)?\.ya?ml)$'
